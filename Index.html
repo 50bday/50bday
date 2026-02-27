@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gelukkige 50ste Verjaarsdag, Mam!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+    <header class="hero">
+        <h1 class="title">Gelukkige 50ste Verjaarsdag, Mam!</h1>
+        <div class="age-badge">50</div>
+        <p class="subtitle">Half 'n eeu van liefde, lag en wonderlike herinneringe.</p>
+    </header>
+
+    <main class="content">
+        <section class="card">
+            <h2>Aan die mees wonderlike moeder</h2>
+            <p>Vandag vier ons ma — ma se goedhartigheid, ma se krag, en ma se oneindige drukkies. Dankie vir alles.</p>
+            <img src="Screenshot 2026-02-27 220040.png" alt="Familiefoto plaasvervanger" class="photo">
+            <div class="actions">
+                <button id="surpriseBtn" class="btn gold">Verras Mam 🎉</button>
+                <button id="playSong" class="btn">Speel Verjaarsdagliedjie</button>
+                <button id="tellJoke" class="btn">Vertel 'n Grap 😂</button>
+            </div>
+            <div id="jokeDisplay" class="joke-display" aria-live="polite"></div>
+        </section>
+
+        <section class="messages">
+            <h3>Boodskappe</h3>
+            <ul id="messageList">
+                <li>Mam is wonderlik — liefde altyd ❤️</li>
+                <li>Vyftig en fantasties! ✨</li>
+                <li>Op na nog baie avonture saam 🥂</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">Maak die bladsy in ma blaaier oop en klik "Verras Mam" — Gelukkige Verjaarsdag!</footer>
+
+    <audio id="birthdayAudio" src="Mother`s Love - Anton Myburgh and Manie Jackson [8yCGuD4xg7M].mp3"></audio>
+
+    <script>
+        const canvas = document.getElementById('confetti-canvas');
+        const myConfetti = confetti.create(canvas, { resize: true, useWorker: true });
+
+        function burst() {
+            myConfetti({ spread: 120, startVelocity: 50, particleCount: 200, scalar: 1.2 });
+            setTimeout(() => myConfetti({ spread: 80, startVelocity: 30, particleCount: 120 }), 250);
+        }
+
+        document.getElementById('surpriseBtn').addEventListener('click', () => {
+            burst();
+            document.body.classList.add('flash');
+            setTimeout(() => document.body.classList.remove('flash'), 900);
+        });
+
+        const audio = document.getElementById('birthdayAudio');
+        document.getElementById('playSong').addEventListener('click', async () => {
+            try { await audio.play(); } catch (e) { alert('Weergaweblokkasie deur blaaier — klik op die bladsy om audio toe te laat.'); }
+        });
+
+        const jokes = [
+            `Jy is nie 50 nie — jy is 18 met 32 jaar ondervinding!`,
+            `Hulle sê 50 is die nuwe 30 — dit beteken net jy geniet jou 30's weer met beter happies.`,
+            `Mam, jy's soos 'n sagteware-opdatering: jy raak net mooier (en vinniger met 'n middagslapie).`,
+            `Vyftig feite oor Mam: ons benodig net een — sy laat ons glimlag.`,
+            `Hoekom het die musiekonderwyser 'n leer toegelaai? Om die hoë note te bereik — net soos Mam almal se harte bereik.`,
+        ];
+
+        function tellJoke() {
+            const j = jokes[Math.floor(Math.random()*jokes.length)];
+            const display = document.getElementById('jokeDisplay');
+            display.textContent = j;
+            display.classList.remove('pop');
+            // trigger reflow for animation restart
+            void display.offsetWidth;
+            display.classList.add('pop');
+        }
+
+        document.getElementById('tellJoke').addEventListener('click', () => {
+            tellJoke();
+            burst();
+        });
+    </script>
+</body>
+</html>
